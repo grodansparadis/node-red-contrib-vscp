@@ -88,23 +88,32 @@
         <dd> A VSCP event object typically looks likes this 
 <pre>
 {
-    head: 3,
-    vscpclass: 10,
-    vscptype: 6,
-    guid: "FF:FF:FF:FF:FF:FF:FF:FE:B8:27:EB:40:59:96:00:01",
-    data: [0x89,0x82,0xFE,0xDC]
+    "head": 96,
+    "obid": 0,
+    "timestamp_ns": "0x18ed18e5c3aa6f00",
+    "class": 10,
+    "type": 6,
+    "guid": "FF:FF:FF:FF:FF:FF:FF:FE:B8:27:EB:40:59:96:00:01",
+    "data": [137,130,254,220]
 }
 </pre>
             <ul>     
                 <li> <b>head</b> - The VSCP event header</li>
-                <li> <b>vscpclass</b> - The VSCP class for the event.</li>
-                <li> <b>vscptype</b> - The VSCP type for the event.</li>           
+                <li> <b>class</b> - The VSCP class for the event.</li>
+                <li> <b>type</b> - The VSCP type for the event.</li>           
                 <li> <b>data</b> - An array, a comma separated list or a buffer 
                     with data bytes. Set to null if no data. Max 512 bytes.</li>
-                <li> <b>timestamp_ns</b> - A 64-bit Unix timestamp with nanosecond resolution. Can be left 
-                    out and will be set to an appropriate default if it is.</li>
+                <li> <b>timestamp_ns</b> - Event time as nanoseconds since 1970-01-01 UTC
+                    (Unix time). A 64-bit value, so give it as a string (hex with a
+                    0x prefix, or decimal) or a BigInt. Can be left out and will be
+                    set to an appropriate default if it is.</li>
                 <li> <b>obid</b> - Event object id. Used by some software and 
                     can be left out.</li>
+                <li> The legacy key names (<b>vscpHead</b>, <b>vscpClass</b>, <b>vscpType</b>,
+                    <b>vscpObId</b>, <b>vscpGuid</b>, <b>vscpData</b>) are also accepted, and so
+                    is the legacy time: <b>vscpDateTime</b>/<b>datetime</b> (ISO 8601, UTC) plus
+                    the microsecond <b>vscpTimeStamp</b>/<b>timestamp</b>, which is converted
+                    to <b>timestamp_ns</b>.</li>
             </ul>              
         </dd>          
  

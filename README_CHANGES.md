@@ -9,6 +9,18 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 - No changes since the last release.
 
+## v1.3.4 - 2026-12-01
+
+- can2vscp: CAN frames given as a string (`id#data`, `id##data`) gave an event
+  with class, type and nickname 0, because the CAN id was not passed on.
+- Help texts show the VSCP JSON event schema (`head`, `obid`, `timestamp_ns`,
+  `class`, `type`, `guid`, `data`) and describe `timestamp_ns` as Unix time in
+  nanoseconds, given as a string or BigInt. The legacy key names and the
+  legacy `vscpDateTime` + `vscpTimeStamp` are still accepted.
+- node-vscp ^1.3.3: events from can2vscp serialize to the VSCP JSON event
+  schema (`JSON.stringify` threw on the BigInt `timestamp_ns`), JSON string
+  payloads keep the precision of `timestamp_ns`, and `ev.class`/`ev.type` work.
+
 ## v1.3.3 - 2026-12-01
 
 - VSCP dependencies updated to node-vscp ^1.3.1, node-vscp-class ^1.0.24 and

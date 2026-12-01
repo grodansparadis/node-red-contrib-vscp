@@ -69,6 +69,7 @@ module.exports = function(RED) {
                     frame = {};
 
                     frame.canid  = parseInt(msg.payload.split("##")[0],16);
+                    frame.id     = frame.canid;   // convertCanMsgToEvent() reads id
                     debuglog("frame.id " + frame.id);
                     let data     = msg.payload.split("##")[1];
                     debuglog("data " + data);
@@ -105,6 +106,7 @@ module.exports = function(RED) {
 
                     let id = msg.payload.split("#")[0];
                     frame.canid  = parseInt(id,16);
+                    frame.id     = frame.canid;   // convertCanMsgToEvent() reads id
                     frame.ext = true;
                     let data  = msg.payload.split("#")[1];
                     debuglog("R check",typeof data,data.indexOf("R"));
