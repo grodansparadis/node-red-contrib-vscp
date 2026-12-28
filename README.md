@@ -4,6 +4,8 @@
 
 <img src="./logo.png" width="100">
 
+**Documentation:** <https://docs.vscp.org/>
+
 A collection of VSCP (Very Simple Control Protocol) nodes that support building of IoT, m2m and automation related flows.
 
 This assumes you have Node-RED already installed and working, if you need to install Node-RED see [here](https://nodered.org/docs/getting-started/installation)
